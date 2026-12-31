@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffdff0" />
+  <title>Vương Quốc Khu Vườn Phép Màu — Học Vui Tiền Tiểu Học</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated dreamy sky background -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sun-glow"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="floating-layer" id="floating-layer"></div>
+    <div class="hill hill-back"></div>
+    <div class="hill hill-front"></div>
+  </div>
+
+  <!-- Top Magical HUD -->
+  <header class="hud" id="hud">
+    <div class="hud-left">
+      <button class="hud-btn btn-home" id="btn-home" aria-label="Về bản đồ chính" title="Về bản đồ chính">
+        <span class="hud-icon">🏰</span>
+        <span class="hud-label">Bản đồ</span>
+      </button>
+      <button class="child-pill" id="child-pill" title="Đổi bé">
+        <span class="child-avatar" id="child-avatar">👑</span>
+        <span class="child-greeting" id="child-greeting">Chào bé!</span>
+        <span class="switch-caret">⇄</span>
+      </button>
+      <span class="sync-badge" id="sync-badge" title="Trạng thái lưu dữ liệu">💾 Lưu trên máy</span>
+    </div>
+
+    <div class="hud-right">
+      <button class="stat-pill star-pill" id="btn-castle" title="Lâu đài Sticker">
+        <span class="star-icon">⭐</span>
+        <span id="star-count">0</span>
+      </button>
+      <div class="stat-pill timer-pill" id="timer-pill" title="Thời gian chơi hôm nay">
+        <span>⏰</span>
+        <span id="timer-display">20:00</span>
+      </div>
+      <button class="hud-btn icon-only" id="btn-voice" aria-label="Bật tắt giọng đọc" title="Giọng đọc">
+        <span id="voice-icon">🗣️</span>
+      </button>
+      <button class="hud-btn icon-only" id="btn-sfx" aria-label="Bật tắt âm thanh" title="Âm thanh">
+        <span id="sfx-icon">🔔</span>
+      </button>
+      <button class="hud-btn btn-parent" id="btn-parent" aria-label="Góc bố mẹ" title="Góc bố mẹ">
+        <span class="hud-icon">🔐</span>
+        <span class="hud-label">Bố mẹ</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Stage -->
+  <main class="stage" id="stage" role="main">
+    <!-- Dynamic views are rendered here -->
+  </main>
+
+  <!-- Mascot Toast Message -->
+  <div class="mascot-toast hidden" id="mascot-toast" role="status" aria-live="polite">
+    <span class="toast-avatar" id="toast-avatar">🧚</span>
+    <span class="toast-text" id="toast-text">Tuyệt vời lắm!</span>
+  </div>
+
+  <!-- Confetti / Sparkle Layer -->
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Eye-Rest Modal -->
+  <div class="modal-overlay hidden" id="rest-modal" role="dialog" aria-modal="true" aria-labelledby="rest-title">
+    <div class="modal-card rest-card">
+      <div class="modal-hero-emoji">🌙✨</div>
+      <h2 id="rest-title">Đến giờ nghỉ mắt rồi!</h2>
+      <p id="rest-desc">
+        Hôm nay <strong id="rest-child-name">Công Chúa Nhỏ</strong> học giỏi quá trời luôn!
+        Mình cùng vươn vai, uống một ngụm nước và nhìn xa ra ngoài cửa sổ nhé!
+      </p>
+      <div class="modal-actions">
+        <button class="big-btn btn-pink" id="btn-rest-close">Dạ, con đi nghỉ mắt ạ! 💖</button>
+        <button class="soft-link-btn" id="btn-rest-extend">Bố mẹ cho thêm 5 phút</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parent Math Gate Modal -->
+  <div class="modal-overlay hidden" id="parent-gate-modal" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="modal-card gate-card">
+      <div class="modal-hero-emoji">🔐👨‍👧</div>
+      <h2 id="gate-title">Cổng vào Góc Bố Mẹ</h2>
+      <p>Để tránh bé bấm nhầm, bố mẹ giải phép tính nhỏ này nhé:</p>
+      <div class="gate-question" id="gate-question">7 + 8 = ?</div>
+      <input type="number" inputmode="numeric" class="gate-input" id="gate-input" placeholder="Nhập đáp án" />
+      <div class="gate-error hidden" id="gate-error">Chưa đúng rồi, bố mẹ thử lại nhé!</div>
+      <div class="modal-actions">
+        <button class="big-btn btn-mint" id="btn-gate-submit">Mở cửa</button>
+        <button class="soft-link-btn" id="btn-gate-cancel">Quay lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
